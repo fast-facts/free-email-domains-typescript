@@ -9,7 +9,7 @@ void (async () => {
   if (!page.ok) throw new Error(`Failed to fetch page: ${page.status}`);
 
   const html = await page.text();
-  const link = html.match(/<a\b[^>]*href="([^"]+\.csv)"[^>]*>\s*download a csv file\s*<\/a>/i)?.[1];
+  const link = html.match(/<a\b[^>]*href="([^"]+)"[^>]*>\s*download a csv file\s*<\/a>/i)?.[1];
   if (!link) throw new Error('CSV link not found');
 
   const response = await fetch(link);
