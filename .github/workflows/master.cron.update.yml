@@ -17,7 +17,7 @@ jobs:
           token: ${{ secrets.GH_TOKEN }}
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26.13.1
       - run: npm install && npx camoufox-js fetch
 
       - run: npm run update
