@@ -15,6 +15,9 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
       - uses: actions/checkout@v7
@@ -30,5 +33,4 @@ jobs:
 
       - uses: JS-DevTools/npm-publish@v4
         with:
-          token: ${{ secrets.NPM_AUTH_TOKEN }}
           package: ./dist/package.json
